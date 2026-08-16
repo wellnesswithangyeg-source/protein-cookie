@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chocolate Chip Chickpea Cookies — wellness with angy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blush:#f6e9e6;
+    --blush-deep:#eeddd8;
+    --rosewood:#8a4f4a;
+    --rosewood-deep:#6b3936;
+    --sage:#8a9a80;
+    --sage-deep:#5f6e57;
+    --cream:#fbf6f1;
+    --ink:#3c3230;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Quicksand',sans-serif;
+    line-height:1.6;
+  }
+  .herbarium-frame{
+    max-width:760px;
+    margin:0 auto;
+    padding:0 24px 80px;
+  }
+  header.hero{
+    position:relative;
+    padding:70px 24px 50px;
+    text-align:center;
+    background:
+      radial-gradient(ellipse at 20% 10%, var(--blush-deep) 0%, transparent 55%),
+      radial-gradient(ellipse at 85% 20%, var(--sage) 0%, transparent 45%),
+      var(--blush);
+    border-bottom:1px solid var(--rosewood-deep);
+    overflow:hidden;
+  }
+  header.hero::before, header.hero::after{
+    content:"";
+    position:absolute;
+    width:1px;
+    background:var(--rosewood-deep);
+    opacity:.35;
+    top:0;
+    bottom:0;
+  }
+  header.hero::before{ left:14%; }
+  header.hero::after{ right:14%; }
+  .sprig{
+    font-size:1.1rem;
+    letter-spacing:.35em;
+    text-transform:uppercase;
+    color:var(--rosewood-deep);
+    font-weight:600;
+    font-size:.7rem;
+    margin-bottom:18px;
+  }
+  .flourish{
+    display:block;
+    margin:18px auto 0;
+    width:120px;
+    height:22px;
+    opacity:.6;
+  }
+  h1.title{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;
+    font-size:3rem;
+    margin:0 0 10px;
+    color:var(--rosewood-deep);
+    letter-spacing:.01em;
+  }
+  .subtitle{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:1.25rem;
+    color:var(--rosewood);
+    max-width:480px;
+    margin:0 auto;
+  }
+  .specimen-line{
+    display:flex;
+    justify-content:center;
+    gap:28px;
+    margin-top:26px;
+    font-size:.72rem;
+    text-transform:uppercase;
+    letter-spacing:.18em;
+    color:var(--sage-deep);
+    font-weight:600;
+  }
+  .specimen-line span{ position:relative; }
+
+  section{
+    padding:48px 0;
+    border-bottom:1px solid var(--blush-deep);
+  }
+  section:last-of-type{ border-bottom:none; }
+
+  h2.section-heading{
+    font-family:'Cormorant Garamond', serif;
+    font-size:1.7rem;
+    font-weight:600;
+    color:var(--rosewood-deep);
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin:0 0 26px;
+  }
+  h2.section-heading::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:linear-gradient(to right, var(--sage), transparent);
+  }
+
+  .intro-note{
+    background:var(--blush);
+    border:1px solid var(--blush-deep);
+    border-radius:18px;
+    padding:26px 30px;
+    font-size:.95rem;
+  }
+  .intro-note p{ margin:0 0 10px; }
+  .intro-note p:last-child{ margin-bottom:0; }
+  .credit{
+    font-size:.78rem;
+    color:var(--sage-deep);
+    letter-spacing:.03em;
+  }
+
+  .ingredients-list{
+    list-style:none;
+    margin:0;
+    padding:0;
+    display:grid;
+    gap:10px;
+  }
+  .ingredients-list li{
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+    padding:14px 18px;
+    background:var(--cream);
+    border:1px solid var(--blush-deep);
+    border-radius:14px;
+    font-size:.98rem;
+  }
+  .ingredients-list li .amt{
+    color:var(--rosewood);
+    font-weight:600;
+    white-space:nowrap;
+  }
+  .ingredients-list li .item{ text-align:right; }
+  .sub-note{
+    font-size:.8rem;
+    color:var(--sage-deep);
+    display:block;
+    margin-top:2px;
+    font-style:italic;
+  }
+
+  ol.steps{
+    list-style:none;
+    margin:0;
+    padding:0;
+    counter-reset:step;
+    display:grid;
+    gap:22px;
+  }
+  ol.steps li{
+    counter-increment:step;
+    display:grid;
+    grid-template-columns:44px 1fr;
+    gap:16px;
+    align-items:start;
+  }
+  ol.steps li::before{
+    content: counter(step);
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;
+    font-size:1.5rem;
+    color:var(--sage-deep);
+    border:1px solid var(--sage);
+    border-radius:50%;
+    width:44px;
+    height:44px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:var(--cream);
+  }
+  ol.steps li p{ margin:6px 0 0; }
+
+  .yield-badge{
+    display:inline-block;
+    margin-top:10px;
+    font-size:.78rem;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--rosewood);
+    border:1px solid var(--rosewood);
+    padding:5px 14px;
+    border-radius:20px;
+  }
+
+  .field-notes{
+    background:var(--sage);
+    background:linear-gradient(135deg, #eef1e9, #f6f1ea);
+    border:1px solid var(--sage);
+    border-radius:18px;
+    padding:26px 30px;
+  }
+  .field-notes h3{
+    font-family:'Cormorant Garamond', serif;
+    font-size:1.2rem;
+    margin:0 0 12px;
+    color:var(--sage-deep);
+  }
+  .field-notes ul{
+    margin:0;
+    padding-left:18px;
+  }
+  .field-notes li{ margin-bottom:8px; font-size:.92rem; }
+  .field-notes li:last-child{ margin-bottom:0; }
+
+  footer{
+    text-align:center;
+    padding:40px 24px 60px;
+    font-size:.78rem;
+    color:var(--sage-deep);
+    letter-spacing:.08em;
+  }
+  footer .mark{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:1.1rem;
+    color:var(--rosewood);
+    display:block;
+    margin-bottom:6px;
+  }
+
+  @media (max-width:520px){
+    h1.title{ font-size:2.3rem; }
+    .specimen-line{ gap:16px; flex-wrap:wrap; }
+    ol.steps li{ grid-template-columns:36px 1fr; }
+    ol.steps li::before{ width:36px; height:36px; font-size:1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="sprig">Specimen No. 07 · Wellness with Angy</div>
+  <h1 class="title">Chocolate Chip Chickpea Cookies</h1>
+  <p class="subtitle">Soft, fudgy, and quietly high-protein — you'd never guess what's hiding in the batter.</p>
+  <div class="specimen-line">
+    <span>8 cookies</span>
+    <span>12–14 min bake</span>
+    <span>No refined sugar</span>
+  </div>
+  <svg class="flourish" viewBox="0 0 120 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M2 11c20-14 30 14 40 0s20-14 36 0 22-14 40 0" stroke="#8a4f4a" stroke-width="1"/>
+    <circle cx="60" cy="11" r="2.5" fill="#8a9a80"/>
+  </svg>
+</header>
+
+<div class="herbarium-frame">
+
+  <section>
+    <h2 class="section-heading">The Story</h2>
+    <div class="intro-note">
+      <p>Soft, fudgy, and just a little indulgent — with a can of chickpeas doing quiet work in the background, lending protein and fibre without leaving any trace of "bean" behind. No refined sugar here; maple syrup carries all the sweetness.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-heading">You'll Need</h2>
+    <ul class="ingredients-list">
+      <li><span class="item">Chickpeas, drained and rinsed<span class="sub-note">1 can, 15 oz</span></span><span class="amt">1 can</span></li>
+      <li><span class="item">Creamy peanut butter, organic<span class="sub-note">sub almond, cashew, or sunflower seed butter for a nut-free version</span></span><span class="amt">3/4 cup</span></li>
+      <li><span class="item">Pure maple syrup</span><span class="amt">1/3 cup</span></li>
+      <li><span class="item">Oat flour</span><span class="amt">1/4 cup</span></li>
+      <li><span class="item">Vanilla extract</span><span class="amt">2 tsp</span></li>
+      <li><span class="item">Baking powder</span><span class="amt">1 tsp</span></li>
+      <li><span class="item">Sea salt</span><span class="amt">1/4 tsp</span></li>
+      <li><span class="item">Dark chocolate chips</span><span class="amt">1/2 cup</span></li>
+      <li><span class="item">Flaky salt, for topping<span class="sub-note">optional</span></span><span class="amt">—</span></li>
+    </ul>
+    <span class="yield-badge">Makes 8 cookies</span>
+  </section>
+
+  <section>
+    <h2 class="section-heading">Method</h2>
+    <ol class="steps">
+      <li><p>In a food processor, combine all ingredients — except the chocolate chips — and blend until completely smooth.</p></li>
+      <li><p>Fold in the chocolate chips by hand.</p></li>
+      <li><p>Roll the mixture into balls and place on a parchment-lined baking sheet. The batter is sticky — wet hands or meal prep gloves make this much easier.</p></li>
+      <li><p>Flatten each ball into a round cookie shape with your palm.</p></li>
+      <li><p>Bake at 350°F (177°C) for 12–14 minutes, until set at the edges.</p></li>
+      <li><p>Let cool on the tray before serving — they firm up as they cool. Finish with flaky salt if using. 🤍</p></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2 class="section-heading">Field Notes</h2>
+    <div class="field-notes">
+      <ul>
+        <li><strong>Allergy note:</strong> made with peanut butter as written — swap for almond, cashew, or sunflower seed butter if you're serving anyone with a peanut allergy, and always check your chocolate chips for cross-contact warnings if that matters for your household.</li>
+        <li><strong>Texture tip:</strong> these are meant to be soft and fudgy, not crisp — pulling them slightly underdone at 12 minutes gives the best texture once cooled.</li>
+        <li><strong>Storage:</strong> keep in an airtight container at room temperature for 2–3 days, or refrigerate for up to a week since there's no preservative sugar load.</li>
+        <li><strong>Portion note:</strong> these are calorie-dense from the nut butter and chocolate — a satisfying treat rather than an everyday snack, especially if you're mindful of added sugars from the maple syrup.</li>
+      </ul>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <span class="mark">wellness with angy</span>
+  recipe archive · botanical kitchen series
+</footer>
+
+</body>
+</html>
